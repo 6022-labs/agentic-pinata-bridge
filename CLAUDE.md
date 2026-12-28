@@ -54,7 +54,7 @@ A tier-service import found outside its owner package is a boundary leak — fix
 - **Blockchain adapters**: a test that reaches a chain, anvil or a fake JSON-RPC `httptest` server, is an integration test in the same suite as the anvil cases; a fake RPC covers only what anvil cannot produce (node faults, a provider's own errors) and never repeats an anvil case.
 
 ## 4. Mocks — generated, never hand-written
-- Regenerate after **any** interface change: `deepsearch-mockgen -S ./src -O ./tests -A -P` (https://github.com/FournyP/deepsearch-mockgen-cli).
+- Regenerate after **any** interface change: `deepsearch-mockgen-cli -S ./src -O ./tests -A -P` (https://github.com/FournyP/deepsearch-mockgen-cli).
 - Mock destination mirrors source: `tests/<domain>_mocks/...` (e.g. repository mocks under `tests/<domain>_mocks/repositories_mocks/`, metrics under `tests/<domain>_mocks/metrics_mocks/`).
 - Every tier-service port is mocked in unit tests — including metrics/traces. No real telemetry, DB, RPC, or Vault in a unit test.
 

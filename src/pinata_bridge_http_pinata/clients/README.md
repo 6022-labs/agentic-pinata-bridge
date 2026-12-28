@@ -15,10 +15,7 @@ sh src/pinata_bridge_http_pinata/clients/generate_client.sh                 # fr
 sh src/pinata_bridge_http_pinata/clients/generate_client.sh --refresh-spec  # pull upstream first
 ```
 
-Then refresh the mocks with `deepsearch-mockgen -S ./src -O ./tests -A -P`. It writes one
-identical copy per interface it finds in the generated file; keep
-`tests/pinata_bridge_http_pinata_mocks/clients_mocks/client_with_responses_mock.go`
-and delete the `client_mock.go` / `http_request_doer_mock.go` duplicates.
+Then refresh the mocks with `make mocks`.
 
 `../services/pinata_requester.go` wraps the generated `ClientWithResponses` and maps
 Pinata's wire shapes to the `PinataRequesterInterface` port the domain depends on.
